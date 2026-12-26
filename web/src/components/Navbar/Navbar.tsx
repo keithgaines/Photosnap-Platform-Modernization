@@ -1,64 +1,11 @@
-import React, { useState } from 'react'
-
-const Header: React.FC = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-
-  return (
-    <header id="header" className="site-header">
-      <nav className="site-nav" aria-label="Primary navigation">
-        <a href="/" className="site-nav__logo-link" aria-label="Photosnap home">
-          <img
-            src="../../../shared/desktop/logo.svg"
-            alt=""
-            className="site-nav__logo"
-          />
-        </a>
-
-        <button
-          className="site-nav__toggle"
-          type="button"
-          aria-controls="primary-navigation"
-          aria-expanded={isMenuOpen}
-          aria-label="Toggle navigation"
-          onClick={() => setIsMenuOpen((open) => !open)}
-        >
-          <span className="site-nav__toggle-line" />
-        </button>
-
-        <div
-          className={`site-nav__menu ${isMenuOpen ? 'is-open' : ''}`}
-          id="primary-navigation"
-        >
-          <ul className="site-nav__links">
-            <li>
-              <a href="/" className="site-nav__link">
-                Home
-              </a>
-            </li>
-            <li>
-              <a href="/stories" className="site-nav__link">
-                Stories
-              </a>
-            </li>
-            <li>
-              <a href="/features" className="site-nav__link">
-                Features
-              </a>
-            </li>
-            <li>
-              <a href="/pricing" className="site-nav__link">
-                Pricing
-              </a>
-            </li>
-          </ul>
-
-          <a href="/" className="site-nav__cta">
-            Get an invite
-          </a>
-        </div>
-      </nav>
-    </header>
-  )
+import { useState } from 'react'
+import { Link, routes } from '@redwoodjs/router'
+const links = [{label:'Home', to:routes.home}, {label:'Stories',to:routes.stories}, {label:'Features',to:routes.features}, {label:'Pricing',to:routes.pricing}]
+const Header = () => {
+ const [open,setOpen]=useState(false)
+ return <header className="site-header"><nav className="site-nav" aria-label="Primary navigation">
+ <Link to={routes.home()} className="site-nav__logo-link" aria-label="Photosnap home"><img src="/shared/desktop/logo.svg" alt="" className="site-nav__logo" /></Link>
+ <button className="site-nav__toggle" type="button" aria-controls="primary-navigation" aria-expanded={open} aria-label={open?'Close navigation':'Open navigation'} onClick={()=>setOpen(!open)} onKeyDown={e=>{if(e.key==='Escape')setOpen(false)}}><span className="site-nav__toggle-line" /></button>
+ <div className={`site-nav__menu ${open?'is-open':''}`} id="primary-navigation" onKeyDown={e=>{if(e.key==='Escape')setOpen(false)}}><ul className="site-nav__links">{links.map(link=><li key={link.label}><Link className="site-nav__link" to={link.to()} onClick={()=>setOpen(false)}>{link.label}</Link></li>)}</ul><Link to={routes.pricing()} className="site-nav__cta" onClick={()=>setOpen(false)}>View plans</Link></div></nav></header>
 }
-
 export default Header
