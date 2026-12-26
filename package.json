@@ -25,7 +25,7 @@
     "seed": "yarn rw exec seed"
   },
   "scripts": {
-    "vercel-build": "yarn rw deploy vercel"
+    "vercel-build": "yarn rw build web"
   },
   "dependencies": {
     "@prisma/client": "5.14.0",
