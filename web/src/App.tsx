@@ -1,5 +1,9 @@
-// web/src/App.tsx
-import React from 'react'
+import { FatalErrorBoundary, RedwoodProvider } from '@redwoodjs/web'
+import { RedwoodApolloProvider } from '@redwoodjs/web/apollo'
+
+import Routes from 'src/Routes'
+import FatalErrorPage from 'src/pages/FatalErrorPage/FatalErrorPage'
+
 import './index.css'
 import './navbar.css'
 import './features.css'
@@ -7,15 +11,10 @@ import './imagecard.css'
 import './pricing.css'
 import './stories.css'
 import './footer.css'
-import { RedwoodProvider } from '@redwoodjs/web'
-import { RedwoodApolloProvider } from '@redwoodjs/web/apollo'
-
-import Routes from 'src/Routes'
 
 const App = () => (
-  <RedwoodProvider
-    titleTemplate="%PageTitle"
-    children={
+  <FatalErrorBoundary page={FatalErrorPage}>
+    <RedwoodProvider titleTemplate="%PageTitle">
       <RedwoodApolloProvider
         graphQLClientConfig={{
           uri: '/.redwood/functions/graphql',
@@ -23,8 +22,8 @@ const App = () => (
       >
         <Routes />
       </RedwoodApolloProvider>
-    }
-  />
+    </RedwoodProvider>
+  </FatalErrorBoundary>
 )
 
 export default App
