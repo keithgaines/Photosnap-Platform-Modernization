@@ -88,6 +88,7 @@ function Pricing() {
   )
 
   const isYearly = billingCycle === 'yearly'
+  const [selectedPlan, setSelectedPlan] = useState<string | null>(null)
 
   return (
     <>
@@ -147,40 +148,43 @@ function Pricing() {
                 <div className="card-button-div">
                   <button
                     type="button"
+                    aria-pressed={selectedPlan === plan.name}
+                    onClick={() => setSelectedPlan(plan.name)}
                     className={`card-button ${
                       plan.featured ? 'card-white-button' : ''
                     }`}
                   >
-                    Pick Plan
+                    {selectedPlan === plan.name ? 'Selected' : 'Select plan'}
                   </button>
                 </div>
               </article>
             ))}
           </div>
+        {selectedPlan && <p role="status" className="plan-selection">{selectedPlan} selected · {isYearly ? 'Yearly' : 'Monthly'} billing. Checkout is not available in this demo.</p>}
         </div>
       </section>
 
       <section className="compare">
         <div className="compare-outer">
-          <h1>Compare</h1>
+          <h2>Compare</h2>
 
-          <div className="compare-table">
-            <div className="table-row">
-              <div className="col-desc table-col">The Features</div>
-              <div className="table-col">Basic</div>
-              <div className="table-col">Pro</div>
-              <div className="table-col">Business</div>
+          <div className="compare-table" role="table" aria-label="Plan features">
+            <div className="table-row" role="row">
+              <div role="columnheader" className="col-desc table-col">The Features</div>
+              <div role="columnheader" className="table-col">Basic</div>
+              <div role="columnheader" className="table-col">Pro</div>
+              <div role="columnheader" className="table-col">Business</div>
             </div>
 
             {features.map((feature) => (
-              <div className="table-row" key={feature.name}>
-                <div className="col-desc table-col">{feature.name}</div>
+              <div className="table-row" role="row" key={feature.name}>
+                <div role="rowheader" className="col-desc table-col">{feature.name}</div>
                 <div
-                  className={`table-col ${feature.basic ? 'checked' : ''}`}
+                  role="cell" aria-label={feature.basic ? 'Included' : 'Not included'} className={`table-col ${feature.basic ? 'checked' : ''}`}
                 />
-                <div className={`table-col ${feature.pro ? 'checked' : ''}`} />
+                <div role="cell" aria-label={feature.pro ? 'Included' : 'Not included'} className={`table-col ${feature.pro ? 'checked' : ''}`} />
                 <div
-                  className={`table-col ${feature.business ? 'checked' : ''}`}
+                  role="cell" aria-label={feature.business ? 'Included' : 'Not included'} className={`table-col ${feature.business ? 'checked' : ''}`}
                 />
               </div>
             ))}

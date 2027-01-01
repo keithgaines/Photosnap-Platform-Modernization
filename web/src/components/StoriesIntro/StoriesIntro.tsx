@@ -21,7 +21,7 @@ const StoriesIntro: React.FC = () => {
           the terrain is extremely rugged.
         </p>
 
-        <a className="stories-intro__link" href="/stories">
+        <a className="stories-intro__link" href="#photo-stories">
           Read the story
           <img src="/shared/desktop/arrow.svg" alt="" />
         </a>
