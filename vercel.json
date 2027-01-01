@@ -1,6 +1,23 @@
 {
-  "framework": null,
-  "installCommand": "corepack enable && corepack prepare yarn@3.5.0 --activate && yarn install --immutable",
-  "buildCommand": "yarn rw deploy vercel",
-  "outputDirectory": "web/dist"
+  "version": 2,
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": { "distDir": "site/dist" }
+    }
+  ],
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/", "dest": "/index.html" },
+    {
+      "src": "/(stories|features|pricing|saved|studio)/?",
+      "dest": "/$1/index.html"
+    },
+    {
+      "src": "/stories/(moon-of-appalacia|mountains|cityscapes|18-days-voyage|architecturals|world-tour|unforeseen-corners|king-on-africa|trip-to-nowhere|rage-of-the-sea|running-free|behind-the-waves|calm-waters|milky-way|dark-forest|somwarpet|land-of-dreams)/?",
+      "dest": "/stories/$1/index.html"
+    },
+    { "src": "/(.*)", "status": 404, "dest": "/404.html" }
+  ]
 }
